@@ -8,6 +8,9 @@
 - 显示每个媒体的分辨率与文件大小
 - 下载过程实时显示进度条与百分比
 - 多文件并行下载，逐项独立进度
+- **GIF 下载三选一**：下载 MP4 视频 / 下载最高画质 GIF / 下载压缩参数 GIF
+- **下载记录长按删除**，可勾选是否同时删除本地文件
+- 文件后缀严格按真实格式命名（视频 `.mp4`、动图 `.gif`）
 - 点击已下载文件直接用系统图片/视频应用打开
 - 下载记录带缩略图预览
 - 「查看原文」一键跳转 X(Twitter) 打开原始推文
@@ -16,32 +19,51 @@
 
 ## 下载安装
 
-最新版本：**v1.8**（TwitterDownloader_1.8_safe50_adfree.apk）
+提供两个版本，按需选择：
 
-任选以下一个入口下载（国内用户推荐 2、3）：
+| 版本 | 体积 | 适用人群 | 下载 |
+|------|------|----------|------|
+| **v1.10（推荐）** | 6.32 MB | 需要视频转 GIF、需要管理下载记录 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.10) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.10/TwitterDownloader_1.10_safe50_adfree.apk) |
+| **v1.8（轻量）** | 119 KB | 只下视频/图片，不需要 GIF | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.8) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.8/TwitterDownloader_1.8_safe50_adfree.apk) |
 
-| 入口 | 地址 |
-|------|------|
-| 1. GitHub 原链 | https://github.com/1055169799/twitter-downloader/releases/tag/v1.8 |
-| 2. GitHub 加速镜像（推荐） | https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.8/TwitterDownloader_1.8_safe50_adfree.apk |
-| 3. Gitee 直链（国内最快） | https://gitee.com/jinxjay/twitter-downloader |
+Gitee 直链（国内最快）：https://gitee.com/jinxjay/twitter-downloader
 
+### 为什么 v1.10 大了几十倍？
+
+v1.10 把 **FFmpeg**（mobile-ffmpeg-min-4.4.LTS 的 arm64-v8a 原生库，共 9 个 `.so`，未压缩合计约 10.6 MB，压缩进 APK 后约 6.4 MB）打进包里，用它在手机本地把推文视频转成 GIF。
+
+- v1.8 没有 FFmpeg，所以只有 119 KB，但 GIF 条目只能下到 `.mp4`，不能转成 `.gif`
+- v1.10 带 FFmpeg，多出约 6.2 MB，换来「最高画质 GIF / 压缩 GIF」两个选项
+
+两者除 GIF 功能与下载记录管理外，解析、下载、打开、查看原文等能力完全一致。
+
+> v1.10 仅打包 arm64-v8a 原生库，适配近五年主流 64 位安卓设备。
 > 若手机提示"未知来源"，请在系统设置中允许安装来自此来源的应用。
 
 ## 使用方法
 
 1. 在 X(Twitter) 中打开任意推文，点击「分享」选择本应用；或复制推文链接，在本应用输入框中粘贴
 2. 点击「解析」，选择需要的分辨率开始下载
+   - 若媒体是 GIF，会弹出三个选项：下载 MP4 视频 / 下载最高画质 GIF / 下载压缩参数 GIF
 3. 下载完成后可在「最近下载」中打开或分享文件
+4. 长按「最近下载」中的任意一条，可删除该记录，勾选「同时删除本地文件」会一并清理下载目录里的文件
+
+### GIF 两档画质说明
+
+| 选项 | 处理方式 | 体积参考 |
+|------|----------|----------|
+| 下载最高画质 GIF | 保留原始尺寸与帧率，仅做调色板量化（palettegen + sierra2_4a） | 大，观感接近原视频 |
+| 下载压缩参数 GIF | 360px 宽 / 8fps / 128 色 / bayer 抖动 / stats_mode=diff | 小，适合当表情包 |
 
 ## 技术信息
 
 | 项目 | 值 |
 |------|-----|
 | 包名 | com.x.twitterdownloader |
-| 版本 | 1.8（versionCode 5） |
+| 版本 | 1.10（versionCode 7） |
 | minSdk | 21 |
 | targetSdk | 36 |
+| ABI | arm64-v8a（v1.10 起内置 FFmpeg） |
 | 签名 | v1 + v2 + v3 |
 | 语言 | Java / Android SDK |
 
@@ -56,11 +78,19 @@ A: 检查你的网络是否能连上X，如果能连上X，可能是下载用的
 **Q: 下载的文件在哪里？**
 A: 默认保存在系统下载目录的 TwitterDownloader 文件夹中。
 
+**Q: GIF 转码失败或很慢？**
+A: 转码在手机本地进行，长视频或高分辨率会耗时较久；内存吃紧时可能失败，可改用「下载 MP4 视频」或「压缩 GIF」。
+
+**Q: 长按删除后文件还在？**
+A: 删除确认框里需勾选「同时删除本地文件」，未勾选时只移除记录，文件仍保留在下载目录。
+
 **Q: GitHub 链接打不开？**
-A: 请使用上方入口 2（加速镜像）或入口 3（Gitee 直链）。
+A: 请使用加速镜像或 Gitee 直链。
 
 ## 更新记录
 
+- **v1.10**：GIF 下载三选一（MP4 / 最高画质 GIF / 压缩 GIF）、下载记录长按删除（可勾选删除本地文件）、文件后缀按真实格式命名
+- **v1.9**：内部测试版（引入 FFmpeg 本地转码，未单独发布）
 - **v1.8**：修复顶栏渐变起始位置（状态栏与顶栏无色差）、查看原文按钮加大
 - **v1.7**：修复状态栏沉浸式样式（状态栏与顶栏同色）
 - **v1.6**：图标安全区双版本测试（50% 方案确认）
