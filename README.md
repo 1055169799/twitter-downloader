@@ -26,7 +26,7 @@
 | **v1.10（推荐）** | 6.32 MB | 想把推文动图还原成真正的 GIF、需要管理下载记录 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.10) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.10/TwitterDownloader_1.10_safe50_adfree.apk) |
 | **v1.8（轻量）** | 119 KB | 视频、图片、动图都能下，但动图只能存成 MP4 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.8) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.8/TwitterDownloader_1.8_safe50_adfree.apk) |
 
-Gitee 直链（国内最快）：https://gitee.com/jinxjay/twitter-downloader
+Gitee 直链（国内最快）：[https://gitee.com/jinxjay/twitter-downloader](https://gitee.com/jinxjay/twitter-downloader/releases#release)
 
 ### 为什么 v1.10 比 v1.8 大了五十多倍？
 
