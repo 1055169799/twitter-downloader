@@ -21,7 +21,7 @@
 
 | 版本 | 体积 | 适用人群 | 下载 |
 |------|------|----------|------|
-| **v1.20（推荐）** | 6.33 MB | 全新解析链路、分辨率降序、内置登录入口、动图本地还原 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/blob/main/TwitterDownloader_1.20_safe50_adfree.apk) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/raw/main/TwitterDownloader_1.20_safe50_adfree.apk) |
+| **v1.20（推荐）** | 6.33 MB | 全新解析链路、分辨率降序、内置登录入口、动图本地还原 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/download/v1.20/TwitterDownloader_1.20_safe50_adfree.apk) · [加速镜像](https://gh-proxy.com/https://github.com/1055169799/twitter-downloader/releases/download/v1.20/TwitterDownloader_1.20_safe50_adfree.apk) |
 | **v1.10（历史）** | 6.32 MB | 旧版解析链路，仅作留档 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.10) |
 | **v1.8（轻量历史）** | 119 KB | 不含 FFmpeg，动图只能存成 MP4 | [GitHub 原链](https://github.com/1055169799/twitter-downloader/releases/tag/v1.8) |
 
